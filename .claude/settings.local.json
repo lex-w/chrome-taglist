@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"E:/desktop/chrome-website/src/shared/crypto\")",
+      "Bash(mkdir -p \"E:/desktop/chrome-website/src/shared/components\")"
+    ]
+  }
+}

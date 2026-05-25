@@ -1,0 +1,229 @@
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Geist Variable', sans-serif;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    --warning: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+
+  [data-app-style='calm'] {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 213 94% 94%;
+    --accent-foreground: 217 91% 32%;
+    --border: 214 32% 86%;
+    --input: 214 32% 86%;
+    --ring: 217 91% 50%;
+  }
+
+  .dark[data-app-style='calm'] {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 72%;
+    --accent: 217 33% 22%;
+    --accent-foreground: 213 94% 78%;
+    --border: 217 33% 21%;
+    --input: 217 33% 21%;
+    --ring: 213 94% 68%;
+  }
+
+  [data-app-style='night'] {
+    --background: 220 40% 7%;
+    --foreground: 150 30% 96%;
+    --card: 220 35% 10%;
+    --card-foreground: 150 30% 96%;
+    --popover: 220 35% 10%;
+    --popover-foreground: 150 30% 96%;
+    --primary: 151 70% 45%;
+    --primary-foreground: 220 40% 7%;
+    --secondary: 218 28% 17%;
+    --secondary-foreground: 150 30% 96%;
+    --muted: 218 28% 17%;
+    --muted-foreground: 215 18% 70%;
+    --accent: 151 55% 18%;
+    --accent-foreground: 151 70% 78%;
+    --border: 218 28% 22%;
+    --input: 218 28% 22%;
+    --ring: 151 70% 45%;
+  }
+
+  [data-app-style='forest'] {
+    --background: 130 30% 97%;
+    --foreground: 142 45% 12%;
+    --card: 120 25% 99%;
+    --card-foreground: 142 45% 12%;
+    --popover: 120 25% 99%;
+    --popover-foreground: 142 45% 12%;
+    --primary: 142 66% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 130 24% 88%;
+    --secondary-foreground: 142 45% 14%;
+    --muted: 132 22% 91%;
+    --muted-foreground: 142 15% 42%;
+    --accent: 142 43% 88%;
+    --accent-foreground: 142 66% 24%;
+    --border: 132 22% 82%;
+    --input: 132 22% 82%;
+    --ring: 142 66% 31%;
+  }
+
+  .dark[data-app-style='forest'] {
+    --background: 150 38% 7%;
+    --foreground: 130 30% 95%;
+    --card: 150 32% 10%;
+    --card-foreground: 130 30% 95%;
+    --popover: 150 32% 10%;
+    --popover-foreground: 130 30% 95%;
+    --primary: 142 55% 52%;
+    --primary-foreground: 150 38% 8%;
+    --secondary: 148 26% 16%;
+    --secondary-foreground: 130 30% 95%;
+    --muted: 148 26% 16%;
+    --muted-foreground: 138 18% 70%;
+    --accent: 142 38% 20%;
+    --accent-foreground: 142 55% 78%;
+    --border: 148 26% 22%;
+    --input: 148 26% 22%;
+    --ring: 142 55% 52%;
+  }
+
+  [data-app-style='graphite'] {
+    --background: 240 8% 97%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 240 5% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 90%;
+    --secondary-foreground: 240 10% 10%;
+    --muted: 240 6% 92%;
+    --muted-foreground: 240 4% 45%;
+    --accent: 210 18% 89%;
+    --accent-foreground: 240 8% 20%;
+    --border: 240 6% 84%;
+    --input: 240 6% 84%;
+    --ring: 240 5% 34%;
+  }
+
+  .dark[data-app-style='graphite'] {
+    --background: 240 10% 6%;
+    --foreground: 240 6% 96%;
+    --card: 240 9% 10%;
+    --card-foreground: 240 6% 96%;
+    --popover: 240 9% 10%;
+    --popover-foreground: 240 6% 96%;
+    --primary: 210 18% 72%;
+    --primary-foreground: 240 10% 7%;
+    --secondary: 240 6% 16%;
+    --secondary-foreground: 240 6% 96%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 70%;
+    --accent: 240 5% 22%;
+    --accent-foreground: 210 18% 82%;
+    --border: 240 6% 22%;
+    --input: 240 6% 22%;
+    --ring: 210 18% 72%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
