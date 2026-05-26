@@ -4,13 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import type { Website, Group, Settings } from '@/shared/types';
+import type { Settings, Website } from '@/shared/types';
 import { formatUrl } from '@/shared/utils/helpers';
-
-interface TreeItem {
-  group: Group;
-  websites: Website[];
-}
+import type { TreeItem } from '../treeData';
 
 interface TreeListProps {
   data: TreeItem[];
@@ -44,8 +40,7 @@ export function TreeList({ data, loading, onDelete, settings }: TreeListProps) {
       {data.map((item) => (
         <TreeGroup
           key={item.group.id}
-          group={item.group}
-          websites={item.websites}
+          item={item}
           onDelete={onDelete}
           settings={settings}
         />
@@ -55,14 +50,20 @@ export function TreeList({ data, loading, onDelete, settings }: TreeListProps) {
 }
 
 interface TreeGroupProps {
-  group: Group;
-  websites: Website[];
+  item: TreeItem;
+  level?: number;
   onDelete?: (id: string) => void;
   settings: Settings;
 }
 
-function TreeGroup({ group, websites, onDelete, settings }: TreeGroupProps) {
+function getWebsiteCount(item: TreeItem): number {
+  return item.websites.length + item.children.reduce((sum, child) => sum + getWebsiteCount(child), 0);
+}
+
+function TreeGroup({ item, level = 0, onDelete, settings }: TreeGroupProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const websiteCount = getWebsiteCount(item);
+  const hasContent = item.websites.length > 0 || item.children.length > 0;
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -70,6 +71,7 @@ function TreeGroup({ group, websites, onDelete, settings }: TreeGroupProps) {
         <Button
           variant="ghost"
           className="w-full justify-start gap-2 h-9 hover:bg-accent"
+          style={{ paddingLeft: `${level * 12 + 8}px` }}
         >
           {isOpen ? (
             <ChevronDown className="w-4 h-4 text-muted-foreground" />
@@ -77,23 +79,36 @@ function TreeGroup({ group, websites, onDelete, settings }: TreeGroupProps) {
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
           )}
           <FolderOpen className="w-4 h-4 text-primary" />
-          <span className="font-medium">{group.name}</span>
-          <span className="text-xs text-muted-foreground ml-auto">
-            {websites.length} 个网站
+          <span className="font-medium truncate">{item.group.name}</span>
+          <span className="text-xs text-muted-foreground ml-auto shrink-0">
+            {websiteCount} 个网站
           </span>
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent className="pl-6 space-y-1">
-        {websites.map((website) => (
-          <WebsiteItem
-            key={website.id}
-            website={website}
-            onDelete={onDelete}
-            settings={settings}
-          />
+      <CollapsibleContent className="space-y-1">
+        {item.entries.map((entry) => (
+          entry.type === 'group' ? (
+            <TreeGroup
+              key={entry.item.group.id}
+              item={entry.item}
+              level={level + 1}
+              onDelete={onDelete}
+              settings={settings}
+            />
+          ) : (
+            <WebsiteItem
+              key={entry.item.id}
+              website={entry.item}
+              level={level + 1}
+              onDelete={onDelete}
+              settings={settings}
+            />
+          )
         ))}
-        {websites.length === 0 && (
-          <p className="text-sm text-muted-foreground py-2">该分组暂无网站</p>
+        {!hasContent && (
+          <p className="text-sm text-muted-foreground py-2" style={{ paddingLeft: `${(level + 1) * 12 + 8}px` }}>
+            该分组暂无网站
+          </p>
         )}
       </CollapsibleContent>
     </Collapsible>
@@ -102,11 +117,12 @@ function TreeGroup({ group, websites, onDelete, settings }: TreeGroupProps) {
 
 interface WebsiteItemProps {
   website: Website;
+  level: number;
   onDelete?: (id: string) => void;
   settings: Settings;
 }
 
-function WebsiteItem({ website, onDelete, settings }: WebsiteItemProps) {
+function WebsiteItem({ website, level, onDelete, settings }: WebsiteItemProps) {
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
   };
@@ -126,7 +142,10 @@ function WebsiteItem({ website, onDelete, settings }: WebsiteItemProps) {
   };
 
   return (
-    <div className="group flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-accent/50 transition-colors relative">
+    <div
+      className="group flex items-center gap-2 py-1.5 pr-2 rounded-md hover:bg-accent/50 transition-colors relative"
+      style={{ paddingLeft: `${level * 12 + 8}px` }}
+    >
       <div className="w-6 h-6 rounded bg-muted flex items-center justify-center overflow-hidden">
         {website.favicon ? (
           <img

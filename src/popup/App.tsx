@@ -5,7 +5,7 @@ import { useStorage } from '@/shared/hooks/useStorage';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { applyAppearance } from '@/shared/styles/appStyle';
-import type { Website, Settings } from '@/shared/types';
+import { buildTreeData } from './treeData';
 
 export default function App() {
   const { websites, groups, settings, loading, deleteWebsite } = useStorage();
@@ -15,45 +15,14 @@ export default function App() {
     applyAppearance(settings.theme, settings.appStyle);
   }, [settings.theme, settings.appStyle]);
 
-  const sortWebsites = (list: Website[], sortBy: Settings['sortBy'], sortOrder: Settings['sortOrder']) => {
-    return [...list].sort((a, b) => {
-      let compare = 0;
-      switch (sortBy) {
-        case 'name':
-          compare = a.name.localeCompare(b.name);
-          break;
-        case 'createdAt':
-          compare = a.createdAt - b.createdAt;
-          break;
-        case 'updatedAt':
-          compare = a.updatedAt - b.updatedAt;
-          break;
-        case 'visitCount':
-          compare = a.visitCount - b.visitCount;
-          break;
-      }
-      return sortOrder === 'desc' ? -compare : compare;
-    });
-  };
-
   const treeData = useMemo(() => {
-    let filteredWebsites = sortWebsites(websites, settings.sortBy, settings.sortOrder);
-
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      filteredWebsites = filteredWebsites.filter(w =>
-        w.name.toLowerCase().includes(query) ||
-        w.url.toLowerCase().includes(query) ||
-        w.username?.toLowerCase().includes(query)
-      );
-    }
-
-    const filteredGroups = groups.filter(g => g.parentId !== '0' && g.id !== '1');
-
-    return filteredGroups.map(group => ({
-      group,
-      websites: filteredWebsites.filter(w => w.groupId === group.id)
-    })).filter(item => item.websites.length > 0 || !searchQuery);
+    return buildTreeData({
+      groups,
+      websites,
+      searchQuery,
+      sortBy: settings.sortBy,
+      sortOrder: settings.sortOrder
+    });
   }, [websites, groups, searchQuery, settings.sortBy, settings.sortOrder]);
 
   if (loading) {
@@ -66,7 +35,7 @@ export default function App() {
 
   return (
     <TooltipProvider>
-      <div className="w-[375px] h-[500px] bg-background flex flex-col overflow-hidden rounded-xl">
+      <div className="flex h-[500px] w-[375px] flex-col overflow-hidden rounded-xl border border-border/80 bg-background/95 shadow-2xl shadow-primary/10">
         <div className="flex-shrink-0">
           <Header
             searchQuery={searchQuery}

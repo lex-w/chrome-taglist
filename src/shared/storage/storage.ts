@@ -28,9 +28,9 @@ interface GroupExtraData {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
-  appStyle: 'calm',
+  appStyle: 'tech',
   defaultGroupId: '',
-  sortBy: 'name',
+  sortBy: 'browser',
   sortOrder: 'asc',
   confirmBeforeDelete: true
 };
@@ -51,6 +51,7 @@ function bookmarkToWebsite(bookmark: chrome.bookmarks.BookmarkTreeNode, extra: E
     url: bookmark.url || '',
     favicon: extra?.favicon || getFaviconFromUrl(bookmark.url || ''),
     groupId,
+    order: bookmark.index || 0,
     username: extra?.username,
     notes: extra?.notes,
     createdAt: bookmark.dateAdded || Date.now(),
@@ -351,6 +352,7 @@ export async function createWebsite(input: CreateWebsiteInput): Promise<Website>
     url: bookmark.url || input.url,
     favicon: input.favicon || getFaviconFromUrl(input.url),
     groupId: bookmark.parentId || '',
+    order: bookmark.index || 0,
     username: input.username,
     notes: input.notes,
     createdAt: bookmark.dateAdded || Date.now(),

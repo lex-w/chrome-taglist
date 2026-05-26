@@ -14,9 +14,10 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
   };
 
   return (
-    <div className="p-3 border-b">
-      <div className="flex items-center gap-2 mb-3">
-        <h1 className="text-lg font-semibold">网站管理器</h1>
+    <div className="border-b border-border/80 bg-background/90 p-3 backdrop-blur">
+      <div className="mb-3 flex items-center gap-2">
+        <div className="h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary))]" />
+        <h1 className="text-lg font-semibold tracking-normal">网站管理器</h1>
         <div className="flex-1" />
         <Tooltip>
           <TooltipTrigger>
@@ -37,7 +38,7 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}

@@ -4,6 +4,7 @@ export interface Website {
   url: string;
   favicon?: string;
   groupId: string;
+  order?: number;
   username?: string;
   notes?: string;
   createdAt: number;
@@ -25,9 +26,9 @@ export interface Group {
 
 export interface Settings {
   theme: 'light' | 'dark' | 'system';
-  appStyle: 'calm' | 'night' | 'forest' | 'graphite';
+  appStyle: 'calm' | 'night' | 'forest' | 'graphite' | 'tech';
   defaultGroupId: string;
-  sortBy: 'name' | 'createdAt' | 'updatedAt' | 'visitCount';
+  sortBy: 'browser' | 'name' | 'createdAt' | 'updatedAt' | 'visitCount';
   sortOrder: 'asc' | 'desc';
   confirmBeforeDelete: boolean;
 }

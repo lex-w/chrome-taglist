@@ -2,6 +2,11 @@ import type { Settings } from '@/shared/types';
 
 export const APP_STYLES = [
   {
+    value: 'tech',
+    label: '科技矩阵',
+    description: '深色界面、青绿色强调和细网格质感，适合高密度管理。'
+  },
+  {
     value: 'calm',
     label: '清爽办公',
     description: '白底、蓝色主色，适合日常管理。'
@@ -30,7 +35,7 @@ export function applyAppearance(theme: Settings['theme'], appStyle: Settings['ap
   root.dataset.appStyle = appStyle;
 
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const shouldUseDark = theme === 'dark' || (theme === 'system' && prefersDark);
+  const shouldUseDark = appStyle === 'tech' || theme === 'dark' || (theme === 'system' && prefersDark);
 
   root.classList.toggle('dark', shouldUseDark);
 }

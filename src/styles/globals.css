@@ -218,6 +218,28 @@
     --ring: 210 18% 72%;
   }
 
+  [data-app-style='tech'] {
+    --background: 220 42% 6%;
+    --foreground: 180 34% 94%;
+    --card: 220 36% 9%;
+    --card-foreground: 180 34% 94%;
+    --popover: 220 36% 9%;
+    --popover-foreground: 180 34% 94%;
+    --primary: 178 84% 48%;
+    --primary-foreground: 220 42% 6%;
+    --secondary: 218 28% 15%;
+    --secondary-foreground: 180 34% 94%;
+    --muted: 218 28% 15%;
+    --muted-foreground: 190 15% 66%;
+    --accent: 166 56% 16%;
+    --accent-foreground: 178 84% 76%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 190 32% 22%;
+    --input: 190 32% 20%;
+    --ring: 178 84% 48%;
+  }
+
   * {
     @apply border-border;
   }
@@ -225,5 +247,13 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+  }
+
+  [data-app-style='tech'] body {
+    background:
+      linear-gradient(rgba(45, 212, 191, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 212, 191, 0.08) 1px, transparent 1px),
+      hsl(var(--background));
+    background-size: 22px 22px;
   }
 }

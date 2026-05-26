@@ -40,7 +40,7 @@ export function SettingsPanel({ settings, onUpdateSettings }: SettingsPanelProps
               ))}
             </SelectContent>
           </Select>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="mt-2 text-sm text-muted-foreground">
             {APP_STYLES.find(style => style.value === settings.appStyle)?.description}
           </p>
         </CardContent>
@@ -82,6 +82,7 @@ export function SettingsPanel({ settings, onUpdateSettings }: SettingsPanelProps
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="browser">浏览器书签顺序</SelectItem>
               <SelectItem value="name">名称</SelectItem>
               <SelectItem value="createdAt">创建时间</SelectItem>
               <SelectItem value="updatedAt">更新时间</SelectItem>
@@ -113,7 +114,7 @@ export function SettingsPanel({ settings, onUpdateSettings }: SettingsPanelProps
       </Card>
 
       <Card>
-        <CardContent className="p-4 flex items-center justify-between">
+        <CardContent className="flex items-center justify-between p-4">
           <div className="space-y-0.5">
             <Label className="text-base">删除前确认</Label>
             <p className="text-sm text-muted-foreground">删除网站前显示确认对话框</p>
